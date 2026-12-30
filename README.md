@@ -1,55 +1,73 @@
-# AI Track | AI Engineering Learning Platform
+# منصة تراك AI
 
-An Arabic learning platform for AI engineering cohorts. It combines adaptive study plans, full curriculum lessons, assessments, project submissions, a lesson-aware assistant and leader dashboards.
+تراك AI منصة تعليم عربية لتنظيم مذاكرة هندسة الذكاء الاصطناعي ومتابعة الدفعات. الطالب يعمل حساب، يحل اختبار تحديد المستوى، وياخد خطة على حسب هدفه ووقته. الليدر يتابع التقدّم ويراجع المشاريع ويرد على طلبات المساعدة.
 
-## Features
+**حالة المشروع** · نسخة الديمو للتجربة المحلية. تمت إعادة الاختبارات محليًا بعد إصلاحات القبول. لم يُختبر النشر العام. [النتائج الحالية](CHECK-REPORT.md) [تقرير الاختبار الأصلي](docs/audit/REPORT.md)
 
-- Student registration, account management and cohort enrollment.
-- Placement assessment and personalized weekly learning roadmaps.
-- 21 units across three levels: foundations, LLM applications and agent engineering.
-- Lesson content, quizzes, project submissions, progress tracking and feedback.
-- Leader dashboard for student progress, project reviews, help requests and cohort invites.
-- Retrieval-grounded study mentor with lesson citations, usage limits and timeout handling.
+## الطالب والليدر بيستخدموا إيه؟
 
-## Architecture
+| الدور | رحلة الاستخدام |
+|---|---|
+| **الطالب** | يعمل حساب بالاسم والإيميل وكلمة السر ورقم التليفون. بعد الدخول ينضم للدفعة المحددة. يختار الهدف والوقت الأسبوعي، يحل اختبار المستوى، ويفتح أول وحدة متاحة في خطته. |
+| **الليدر** | يفتح لوحة الدفعة، يتابع الوحدات المكتملة عند كل طالب، يراجع المشاريع، ويجاوب على طلبات المساعدة. حسابات الليدر الحالية تدخل من خيار **الدخول باسم المستخدم**. |
+| **مساعد المذاكرة** | الطالب يسأل من داخل الدرس. التطبيق يختار مقاطع مناسبة من المنهج، ويرسلها مع السؤال للموديل، ويرجع شرحًا أو تلميحًا مع مراجع الدرس. القراءة والتقدّم يشتغلوا بشكل مستقل عن حصة الشات. |
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React, Vite, TypeScript, Markdown, KaTeX |
-| Backend | Cloudflare Workers, TypeScript |
-| Authentication & database | Supabase Auth, PostgreSQL |
-| AI | Workers AI, lesson retrieval and curriculum context |
-| Showcase | Vite static deployment, browser session data |
+المنهج الحالي فيه **21 وحدة على 3 مستويات**، من الأساسيات لحد هندسة الـAgents، وفيه 3 مشاريع تطبيقية. تفاصيل اختيار الدروس والأسئلة في [إعدادات التراك](backend/content/track.mjs).
 
-## Repository branches
+## المعمارية
 
-| Branch | Description |
-| --- | --- |
-| [main](../../tree/main) | Project overview |
-| [frontend](../../tree/frontend) | Original student and leader React source |
-| [backend](../../tree/backend) | Complete Worker, migrations, tests, shared contracts, documents and course sources |
-| [ai](../../tree/ai) | AI mentor, curriculum, placement, grading and retrieval source |
-| [frontend-deploy](../../tree/frontend-deploy) | Full original UI with interactive sample data for Vercel |
+| الجزء | المكان | المسؤولية |
+|---|---|---|
+| الواجهة | [frontend/](frontend/) | صفحات React بالعربي، إدارة جلسة الدخول، وعرض الدروس والخطة ولوحة الليدر. |
+| الخلفية | [backend/src/](backend/src/) | Cloudflare Worker يتحقق من الجلسة والدور، يصحح الاختبارات، يحسب الخطة، وينظم طلبات المساعد. |
+| البيانات | [backend/supabase/](backend/supabase/) | إعداد Supabase ومهاجرات PostgreSQL للأعضاء والدفعات والخطط والمحاولات والحصص. |
+| المنهج | [backend/content/](backend/content/) و[vendor/](vendor/) | اختيار الوحدات المحلية، ومصدر الكورس اللي يُقرأ وقت البناء. |
+| قواعد مشتركة | [shared/](shared/) | التحقق من رقم التليفون وتحويل الأرقام العربية لاستخدام الواجهة والخلفية. |
+| الاختبارات والتوثيق | [tests/](tests/) و[resources/](resources/) | تشغيل الاختبارات المعزولة، والفلو، وعقود API، وحدود النظام. |
 
-## Try the complete showcase
+يُرفع البناء العادي على **Cloudflare Workers**، والواجهة وطلبات `/api` تستخدم نفس الدومين. يدير **Supabase Auth** الحسابات، ويحفظ **PostgreSQL** التقدّم. يشغّل **Workers AI** المساعد بالموديل المحدد في إعدادات Worker. في الديمو، محاكي الخدمة يرد بنص ثابت بينما تتخزن بيانات التجربة في PostgreSQL محلي.
 
-The deployment branch includes original course content, a cohort of 16 fictional students, project reviews, help requests, invites and four sample roles.
+[خريطة النظام وملفات المعمارية](resources/README.md) · [تسلسل التقييم والمساعدة](resources/flow.md)
 
-- **zead / ستيودنت** — student with existing progress.
-- **هوست** — leader dashboard.
-- **طالب جديد** — placement assessment and study plan.
-- **طالب متقدم** — full curriculum access and final project.
+## تشغيل نسخة محلية
 
-The assistant in the showcase retrieves relevant curriculum excerpts locally. Production AI calls use the Workers AI integration in the AI/backend branches.
+المتطلبات هي **Node.js 22.16 أو أحدث** وnpm. تشغيل قاعدة الاختبار المعزولة يحتاج أدوات PostgreSQL المحلية مثل `initdb` و`pg_ctl` و`psql`.
 
-Vercel settings: production branch `frontend-deploy`, root `.`, Vite framework, build command `npm run build`, output `frontend/dist`. No environment variables are needed.
+شغّل الأمر الموجود في [RUN.txt](RUN.txt) من جذر المشروع.
 
-## Development
+```bash
+bash run-local.sh
+```
 
-Combine the backend and frontend branch directories in the original monorepo layout, install dependencies and follow the backend README. Original licensed curriculum files required by the build are included. The full upstream vendor source snapshot is preserved in a compressed archive on the backend branch.
+افتح [تسجيل الدخول](http://127.0.0.1:8794/) واضغط **zead** أسفل زر تسجيل الدخول. يفتح حساب طالب تجريبي لاختبار تحديد المستوى. تظل البيانات في قاعدة مؤقتة حتى إيقاف التشغيل. يمكنك أيضًا [إنشاء حساب تجريبي](http://127.0.0.1:8794/?view=signup). [بيئة الاختبارات الآلية](tests/README.md) لها إعداد منفصل.
 
-The course material is based on AI Engineering from Scratch by Rohit Ghumare, distributed under the MIT license.
+## البناء والاختبارات
 
-## العربية
+```bash
+npm ci
+npm run check
+npm run deploy:check
+```
 
-تراك AI منصة تعليمية عربية لهندسة الذكاء الاصطناعي. تشمل اختبار تحديد المستوى، خطة مذاكرة، الدروس والاختبارات والمشاريع، ومساعد مذاكرة مرتبط بالمنهج، ولوحة متابعة للّيدر. نسخة العرض تشمل بيانات افتراضية كاملة للطالب والدفعة.
+- `npm run content` يقرأ فهرس الكورس والشروح والأسئلة ويجهز نسخة يستعملها Worker. المصدر في [vendor/ai-engineering-from-scratch/](vendor/ai-engineering-from-scratch/) مع [الرخصة الأصلية](vendor/ai-engineering-from-scratch/LICENSE).
+- `npm run check` يجهز المنهج، ويفحص TypeScript للواجهة والباك، ويبني الواجهة في `frontend/dist/`.
+- `npm run deploy:check` يفحص حزمة Worker بدون رفعها، بعد ما يتبني `frontend/dist/`.
+- مع تشغيل خادم الاختبار، `node --test --test-concurrency=1 tests/*.test.mjs` يشغّل اختبارات المنطق وقاعدة البيانات وAPI. دليل الاختبارات فيه أمر Playwright لرحلة الطالب والليدر.
+
+مجلدات `node_modules/` و`frontend/dist/` و`backend/src/generated/` تُولّد محليًا من القفل وأوامر البناء. تقرير التدقيق تحت `docs/audit/` يوثّق الجولة اللي اتعملت قبل آخر تعديلات شاشة الحساب، فنتايجه تتراجع مع إعادة الاختبار.
+
+## إعداد الخدمات قبل النشر
+
+| الإعداد | وظيفته |
+|---|---|
+| `SUPABASE_URL` و`SUPABASE_PUBLIC_KEY` | عنوان مشروع الحسابات والمفتاح العام للواجهة. |
+| `SUPABASE_SERVER_KEY` | مفتاح الخادم للعمليات المصرّح بها. يتضبط في أسرار Worker. |
+| `PUBLIC_COHORT_ID` | معرّف الدفعة اللي ينضم لها الطالب الجديد. |
+| `AI_MODEL` وحدود الاستخدام | تختار موديل المساعد والحصة اليومية لكل طالب ودفعة والنشر. إعدادها في [wrangler.jsonc](backend/wrangler.jsonc). |
+
+في البيئة المنشورة لازم يتضبط عنوان الموقع عند Supabase وإرسال البريد لتأكيد الحساب واسترجاع كلمة السر. البناء العادي يستبعد أزرار الدخول السريع، والخادم اللي يمنح جلسات الديمو جزء من مجلد الاختبارات. راجع [دليل إعداد Supabase وCloudflare والرفع](backend/README.md) قبل الرفع.
+
+
+## دليل التسليم المحلي
+
+[التشغيل وتجربة zead](main.md) · [الدليل المصوّر](docs/Project-Overview.pdf) · [نتائج التحقق](CHECK-REPORT.md)

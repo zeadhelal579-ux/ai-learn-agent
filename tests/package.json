@@ -1,0 +1,1 @@
+{"name":"ai-track-audit","private":true,"type":"module","dependencies":{"@playwright/test":"^1.58.0","axe-core":"^4.11.0","pg":"^8.0.0"}}
