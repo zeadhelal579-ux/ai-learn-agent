@@ -1,55 +1,21 @@
-# AI Track | AI Engineering Learning Platform
+# AI Track — Full interactive deployment
 
-An Arabic learning platform for AI engineering cohorts. It combines adaptive study plans, full curriculum lessons, assessments, project submissions, a lesson-aware assistant and leader dashboards.
+The original Arabic React application for AI Track, with complete student and leader interfaces, 21 curriculum units, 3 levels, 3 projects, a populated cohort of 16 students, placement assessment and quizzes.
 
-## Features
+- **zead / ستيودنت** — student with existing curriculum progress.
+- **هوست** — leader dashboard with sample students, projects, help requests and invitations.
+- **طالب متقدم** — access all 21 units and the final project.
+- **طالب جديد** — the full placement test and personalized plan.
+- Local lesson retrieval and simulated mentor responses, with references. All state stays in browser session storage. No Supabase or Cloudflare credentials are needed.
 
-- Student registration, account management and cohort enrollment.
-- Placement assessment and personalized weekly learning roadmaps.
-- 21 units across three levels: foundations, LLM applications and agent engineering.
-- Lesson content, quizzes, project submissions, progress tracking and feedback.
-- Leader dashboard for student progress, project reviews, help requests and cohort invites.
-- Retrieval-grounded study mentor with lesson citations, usage limits and timeout handling.
+## Vercel
 
-## Architecture
+Use the `frontend-deploy` branch, repository root, Vite framework, `npm run build`, output `frontend/dist`. The included vercel.json configures deployment and client-side routing.
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React, Vite, TypeScript, Markdown, KaTeX |
-| Backend | Cloudflare Workers, TypeScript |
-| Authentication & database | Supabase Auth, PostgreSQL |
-| AI | Workers AI, lesson retrieval and curriculum context |
-| Showcase | Vite static deployment, browser session data |
+```bash
+npm ci
+npm run build
+npm run preview -- --port 9324
+```
 
-## Repository branches
-
-| Branch | Description |
-| --- | --- |
-| [main](../../tree/main) | Project overview |
-| [frontend](../../tree/frontend) | Original student and leader React source |
-| [backend](../../tree/backend) | Complete Worker, migrations, tests, shared contracts, documents and course sources |
-| [ai](../../tree/ai) | AI mentor, curriculum, placement, grading and retrieval source |
-| [frontend-deploy](../../tree/frontend-deploy) | Full original UI with interactive sample data for Vercel |
-
-## Try the complete showcase
-
-The deployment branch includes original course content, a cohort of 16 fictional students, project reviews, help requests, invites and four sample roles.
-
-- **zead / ستيودنت** — student with existing progress.
-- **هوست** — leader dashboard.
-- **طالب جديد** — placement assessment and study plan.
-- **طالب متقدم** — full curriculum access and final project.
-
-The assistant in the showcase retrieves relevant curriculum excerpts locally. Production AI calls use the Workers AI integration in the AI/backend branches.
-
-Vercel settings: production branch `frontend-deploy`, root `.`, Vite framework, build command `npm run build`, output `frontend/dist`. No environment variables are needed.
-
-## Development
-
-Combine the backend and frontend branch directories in the original monorepo layout, install dependencies and follow the backend README. Original licensed curriculum files required by the build are included. The full upstream vendor source snapshot is preserved in a compressed archive on the backend branch.
-
-The course material is based on AI Engineering from Scratch by Rohit Ghumare, distributed under the MIT license.
-
-## العربية
-
-تراك AI منصة تعليمية عربية لهندسة الذكاء الاصطناعي. تشمل اختبار تحديد المستوى، خطة مذاكرة، الدروس والاختبارات والمشاريع، ومساعد مذاكرة مرتبط بالمنهج، ولوحة متابعة للّيدر. نسخة العرض تشمل بيانات افتراضية كاملة للطالب والدفعة.
+Curriculum attribution: AI Engineering from Scratch by Rohit Ghumare, MIT license included in the public directory.

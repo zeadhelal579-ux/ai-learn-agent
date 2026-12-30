@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "rewrites": [{ "source": "/((?!assets/|curriculum-license.txt).*)", "destination": "/index.html" }]
+}
